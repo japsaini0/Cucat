@@ -6,44 +6,58 @@
 </head>
 <body>
   <h2>Cucat Auto-Solver</h2>
+  <p class="hint">
+    Uses your logged-in <b>gemini.google.com</b> (the Alt+G Gemini) in a hidden
+    <b>background tab</b>. Your exam tab stays fullscreen.
+  </p>
 
-  <label class="fld">Gemini API key
-    <input id="apiKey" type="password" placeholder="Paste key from aistudio.google.com/apikey" />
-  </label>
-
-  <label class="fld">Model
-    <input id="model" value="gemini-1.5-flash" />
-  </label>
-  <p class="hint">Other models: <code>gemini-2.0-flash</code>, <code>gemini-1.5-pro</code></p>
-
-  <details>
-    <summary>Advanced / selectors</summary>
+  <details open>
+    <summary>Exam selectors (auto by default)</summary>
     <label class="fld">Question container (CSS)
       <input id="selQuestion" placeholder="leave blank = auto-detect" />
     </label>
     <div class="row2">
       <label class="fld">Delay min (ms)
-        <input id="delayMin" type="number" value="700" min="0" step="100" />
+        <input id="delayMin" type="number" value="900" min="0" step="100" />
       </label>
       <label class="fld">Delay max (ms)
-        <input id="delayMax" type="number" value="1400" min="0" step="100" />
+        <input id="delayMax" type="number" value="1600" min="0" step="100" />
       </label>
     </div>
     <label class="chk"><input id="ctrlNSubmit" type="checkbox" checked /> Submit when I press Ctrl+N</label>
   </details>
 
+  <details>
+    <summary>Gemini selectors (usually auto)</summary>
+    <label class="fld">Input
+      <textarea id="gsel_input">div[contenteditable="true"]</textarea>
+    </label>
+    <label class="fld">Send button
+      <textarea id="gsel_send">button[aria-label*="Send" i], button[aria-label*="Submit" i]</textarea>
+    </label>
+    <label class="fld">Generating indicator
+      <textarea id="gsel_gen">button[aria-label*="Stop" i], button[aria-label*="Cancel" i]</textarea>
+    </label>
+    <label class="fld">Response container
+      <textarea id="gsel_resp">div.model-response, .model-response, [data-message-author="model"], message-content, .response-content</textarea>
+    </label>
+  </details>
+
   <div class="row">
     <button id="start" class="primary">▶ Start</button>
     <button id="stop">■ Stop</button>
-    <button id="test">Highlight</button>
+  </div>
+  <div class="row">
+    <button id="test">Highlight exam</button>
+    <button id="testGemini">Test Gemini</button>
   </div>
 
   <div id="status">Idle</div>
 
   <p class="note">
-    Practice aid for <b>mock</b> exams. Open the exam tab, keep it in fullscreen, click
-    <b>Start</b>. The solver works entirely in-page (no popups / new tabs) so fullscreen stays.
-    At the end it clicks Submit; you can also press <b>Ctrl+N</b> to submit.
+    Practice aid for <b>mock</b> exams. Open the exam tab, go fullscreen (F11), click
+    <b>Start</b>. Everything runs in-page + a hidden Gemini tab, so fullscreen never
+    breaks. At the end it clicks Submit; you can also press <b>Ctrl+N</b> to submit.
   </p>
 
   <script src="popup.js"></script>

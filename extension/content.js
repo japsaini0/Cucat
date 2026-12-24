@@ -295,13 +295,11 @@
     let ans;
     try {
       const r = await chrome.runtime.sendMessage({
-        type: "SOLVE",
+        type: "SOLVE_GEMINI",
         payload: {
-          model: APP.cfg.model,
           questionText: qText,
           images: qImgs,
           options: opts.map((o) => ({ text: o.text, images: o.images })),
-          maxImages: APP.cfg.maxImages,
         },
       });
       if (!r) throw new Error("No response from background (is the popup open / key set?)");
