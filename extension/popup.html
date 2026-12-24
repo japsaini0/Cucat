@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <h2>Cucat Auto-Solver</h2>
+
+  <label class="fld">Gemini API key
+    <input id="apiKey" type="password" placeholder="Paste key from aistudio.google.com/apikey" />
+  </label>
+
+  <label class="fld">Model
+    <input id="model" value="gemini-1.5-flash" />
+  </label>
+  <p class="hint">Other models: <code>gemini-2.0-flash</code>, <code>gemini-1.5-pro</code></p>
+
+  <details>
+    <summary>Advanced / selectors</summary>
+    <label class="fld">Question container (CSS)
+      <input id="selQuestion" placeholder="leave blank = auto-detect" />
+    </label>
+    <div class="row2">
+      <label class="fld">Delay min (ms)
+        <input id="delayMin" type="number" value="700" min="0" step="100" />
+      </label>
+      <label class="fld">Delay max (ms)
+        <input id="delayMax" type="number" value="1400" min="0" step="100" />
+      </label>
+    </div>
+    <label class="chk"><input id="ctrlNSubmit" type="checkbox" checked /> Submit when I press Ctrl+N</label>
+  </details>
+
+  <div class="row">
+    <button id="start" class="primary">▶ Start</button>
+    <button id="stop">■ Stop</button>
+    <button id="test">Highlight</button>
+  </div>
+
+  <div id="status">Idle</div>
+
+  <p class="note">
+    Practice aid for <b>mock</b> exams. Open the exam tab, keep it in fullscreen, click
+    <b>Start</b>. The solver works entirely in-page (no popups / new tabs) so fullscreen stays.
+    At the end it clicks Submit; you can also press <b>Ctrl+N</b> to submit.
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
